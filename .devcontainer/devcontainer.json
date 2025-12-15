@@ -1,0 +1,24 @@
+{
+  "name": "cytex",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "cytex-texlive",
+  "workspaceFolder": "/workspaces/CyTeX",
+  "shutdownAction": "stopCompose",
+  "postCreateCommand": "npm install",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "extensions.verifySignature": false
+      },
+      "extensions": [
+        "james-yu.latex-workshop",
+        "MS-CEINTL.vscode-language-pack-ja",
+        "mhutchie.git-graph",
+        "github.copilot",
+        "mushan.vscode-paste-image",
+        "ionutvmi.path-autocomplete",
+        "3w36zj6.textlint"
+      ]
+    }
+  }
+}
