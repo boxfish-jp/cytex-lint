@@ -1,7 +1,7 @@
 {
-  "name": "cytex",
+  "name": "cytex-lint-devcontainer",
   "dockerComposeFile": "docker-compose.yml",
-  "service": "cytex-texlive",
+  "service": "cytex-lint",
   "workspaceFolder": "/workspaces/CyTeX",
   "shutdownAction": "stopCompose",
   "postCreateCommand": "npm install",

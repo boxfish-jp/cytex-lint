@@ -1,0 +1,11 @@
+% ファイル名: mylib.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mylib}[2025/12/16 My Custom Style Package]
+
+% テスト用のコマンド定義
+% \customStyleCheck というコマンドが呼ばれたら、テキストを表示する
+\newcommand{\customStyleCheck}{%
+    \textbf{【Style Check】} mylib.sty is successfully loaded!%
+}
+
+\endinput

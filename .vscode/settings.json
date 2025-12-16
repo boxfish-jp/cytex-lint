@@ -109,5 +109,6 @@
   },
   "latex-workshop.formatting.latex": "latexindent",
   "textlint.languages": ["latex", "tex"],
-  "textlint.autoFixOnSave": true
+  "textlint.autoFixOnSave": true,
+  "textlint.targetPath": "**/*.tex"
 }

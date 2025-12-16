@@ -1,0 +1,35 @@
+% ファイル名: main.tex
+\documentclass{myclass}
+
+\title{Custom Class, Style \& BibTeX Test}
+\author{Test User}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Testing Environment}
+
+自作クラスとスタイルの読み込み確認:
+\begin{itemize}
+    \item \customClassCheck
+    \item \customStyleCheck
+\end{itemize}
+
+\section{BibTeX Test}
+
+ここで文献を引用してみます。
+TeXの生みの親による本\cite{knuth1984}や、アインシュタインの論文\cite{einstein1905}を参照します。
+
+
+一つの文の中に、読点が、非常に多く、含まれていて、とても、読みづらい、文章になって、しまって、います。
+また、ユーザーはログを絶対に見れることができます。
+
+% 参考文献スタイルの指定 (plain: 番号付きの標準スタイル)
+\bibliographystyle{plain}
+
+% 参考文献リストの出力 (拡張子.bibは不要)
+\bibliography{references}
+
+\end{document}
