@@ -4,6 +4,9 @@
 *.fls
 *.synctex.gz
 *.log
+*.bbl
+*.blg
+*.pdf
 
 .DS_Store
 
