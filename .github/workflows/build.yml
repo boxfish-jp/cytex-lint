@@ -1,0 +1,38 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: cachix/install-nix-action@v31
+      - name: Build changed LaTeX files
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="origin/${{ github.base_ref }}"
+          elif git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
+            base="${{ github.event.before }}"
+          elif git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+            base="HEAD^"
+          else
+            base="$(git hash-object -t tree /dev/null)"
+          fi
+
+          changed="$(git diff --diff-filter=ACMR --name-only "$base" HEAD -- '*.tex')"
+          if [ -z "$changed" ]; then
+            echo "No changed .tex files"
+            exit 0
+          fi
+
+          printf '%s\n' "$changed" | while IFS= read -r file; do
+            [ -f "$file" ] || continue
+            grep -q '\\documentclass' "$file" || continue
+            nix run .#build -- "$file"
+          done
