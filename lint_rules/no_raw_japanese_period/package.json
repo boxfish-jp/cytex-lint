@@ -1,0 +1,5 @@
+{
+  "name": "textlint-rule-no-raw-japanese-period",
+  "version": "1.0.0",
+  "main": "index.js"
+}

@@ -9,3 +9,7 @@
 
 out
 node_modules
+.texlive-var/
+.texlive-home/
+.texlive-config/
+.nix-cache/
